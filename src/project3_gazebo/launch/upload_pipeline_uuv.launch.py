@@ -4,6 +4,7 @@ from simple_launch import GazeboBridge, SimpleLauncher
 sl = SimpleLauncher(use_sim_time=True)
 sl.declare_arg("namespace", default_value="pipeline_uuv")
 sl.declare_arg("ground_truth", default_value=True)
+sl.declare_arg("publish_gt_tf", default_value=True)
 sl.declare_arg("sliders", default_value=False)
 sl.declare_arg("gazebo_world_name", default_value="pipeline_pool")
 sl.declare_gazebo_axes(x=-8.5, y=-5.0, z=-4.0, roll=0.0, pitch=0.0, yaw=0.0)
@@ -91,11 +92,12 @@ def launch_setup():
             )
             # Visualization-only world -> base transform. Navigation never
             # consumes this TF; it uses the simulated sensor topics instead.
-            sl.node(
-                "pose_to_tf",
-                parameters={"child_frame": ns + "/base_link"},
-                output="screen",
-            )
+            with sl.group(if_arg="publish_gt_tf"):
+                sl.node(
+                    "pose_to_tf",
+                    parameters={"child_frame": ns + "/base_link"},
+                    output="screen",
+                )
 
         for thruster_index in range(1, 7):
             bridges.append(

@@ -9,6 +9,7 @@ def generate_launch_description():
     sl.declare_arg("namespace", default_value="bluerov2")
     sl.declare_arg("sliders", default_value=False)
     sl.declare_arg("camera", default_value=True)
+    sl.declare_arg("low_visibility", default_value=False)
     sl.declare_gazebo_axes(
         x=-8.5,
         y=-5.0,
@@ -18,11 +19,20 @@ def generate_launch_description():
         yaw=0.0,
     )
 
-    world_file = sl.find("project3_gazebo", "pipeline_pool.sdf")
-    with sl.group(if_arg="gui"):
-        sl.gz_launch(world_file, "-r")
-    with sl.group(unless_arg="gui"):
-        sl.gz_launch(world_file, "-r -s")
+    normal_world = sl.find("project3_gazebo", "pipeline_pool.sdf")
+    low_visibility_world = sl.find(
+        "project3_gazebo", "pipeline_pool_low_visibility.sdf"
+    )
+    with sl.group(unless_arg="low_visibility"):
+        with sl.group(if_arg="gui"):
+            sl.gz_launch(normal_world, "-r")
+        with sl.group(unless_arg="gui"):
+            sl.gz_launch(normal_world, "-r -s")
+    with sl.group(if_arg="low_visibility"):
+        with sl.group(if_arg="gui"):
+            sl.gz_launch(low_visibility_world, "-r")
+        with sl.group(unless_arg="gui"):
+            sl.gz_launch(low_visibility_world, "-r -s")
 
     sl.create_gz_bridge(
         [

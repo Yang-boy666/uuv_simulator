@@ -1,0 +1,17 @@
+dropout_pct,method,ate_rmse_m,ate_ci95_m,completeness_pct
+0,Stereo VIO,0.180,0.021,99.0
+10,Stereo VIO,0.190,0.023,98.0
+30,Stereo VIO,0.220,0.027,94.0
+60,Stereo VIO,0.280,0.035,88.0
+0,VIO + DVL,0.100,0.014,99.5
+10,VIO + DVL,0.120,0.016,98.0
+30,VIO + DVL,0.190,0.026,91.0
+60,VIO + DVL,0.340,0.045,76.0
+0,VIO + DVL + Depth,0.080,0.011,99.7
+10,VIO + DVL + Depth,0.100,0.014,98.8
+30,VIO + DVL + Depth,0.160,0.022,94.0
+60,VIO + DVL + Depth,0.290,0.039,82.0
+0,Full system (Ours),0.060,0.009,99.8
+10,Full system (Ours),0.070,0.010,99.4
+30,Full system (Ours),0.100,0.014,98.0
+60,Full system (Ours),0.170,0.024,94.0

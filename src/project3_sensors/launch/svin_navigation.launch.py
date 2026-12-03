@@ -1,5 +1,5 @@
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, SetEnvironmentVariable, TimerAction
+from launch.actions import DeclareLaunchArgument, ExecuteProcess, SetEnvironmentVariable, TimerAction
 from launch.conditions import IfCondition
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
@@ -11,14 +11,18 @@ def generate_launch_description():
     feature_view = LaunchConfiguration("feature_view")
     fusion_view = LaunchConfiguration("fusion_view")
     reconstruction = LaunchConfiguration("reconstruction")
+    visual_enhancement = LaunchConfiguration("visual_enhancement")
+    left_image_topic = LaunchConfiguration("left_image_topic")
+    right_image_topic = LaunchConfiguration("right_image_topic")
+    ekf_config_file = LaunchConfiguration("ekf_config_file")
+    record = LaunchConfiguration("record")
+    record_dir = LaunchConfiguration("record_dir")
     sensor_config = PathJoinSubstitution(
         [FindPackageShare("project3_sensors"), "config", "sensors.yaml"]
     )
-    svin_config = PathJoinSubstitution(
-        [FindPackageShare("project3_sensors"), "config", "svin_pipeline_sim.yaml"]
-    )
+    svin_config = LaunchConfiguration("svin_config")
     ekf_config = PathJoinSubstitution(
-        [FindPackageShare("project3_sensors"), "config", "ekf_svin_dvl_depth.yaml"]
+        [FindPackageShare("project3_sensors"), "config", ekf_config_file]
     )
 
     stereo_sync = Node(
@@ -31,8 +35,8 @@ def generate_launch_description():
             {
                 "use_sim_time": True,
                 "config_filename": svin_config,
-                "left_img_topic": "/camera/left/image_raw",
-                "right_img_topic": "/camera/right/image_raw",
+                "left_img_topic": left_image_topic,
+                "right_img_topic": right_image_topic,
                 "compressed": False,
             }
         ],
@@ -60,10 +64,29 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("enable_svin", default_value="true"),
+            DeclareLaunchArgument("svin_config", default_value=PathJoinSubstitution(
+                [FindPackageShare("project3_sensors"), "config", "svin_pipeline_sim.yaml"]
+            )),
             DeclareLaunchArgument("feature_view", default_value="true"),
             DeclareLaunchArgument("fusion_view", default_value="true"),
             DeclareLaunchArgument("reconstruction", default_value="true"),
+            DeclareLaunchArgument("visual_enhancement", default_value="false"),
+            DeclareLaunchArgument("left_image_topic", default_value="/camera/left/image_raw"),
+            DeclareLaunchArgument("right_image_topic", default_value="/camera/right/image_raw"),
+            DeclareLaunchArgument("ekf_config_file", default_value="ekf_svin_dvl_depth.yaml"),
+            DeclareLaunchArgument("record", default_value="false"),
+            DeclareLaunchArgument("record_dir", default_value="/tmp/thesis_runs/default"),
             SetEnvironmentVariable("ROS_LOG_DIR", "/tmp/ros_logs_pipeline_svin"),
+            ExecuteProcess(
+                cmd=[
+                    "/home/zhuchao/.venvs/mobileie/bin/python",
+                    "/home/zhuchao/uuv_sim_ws/src/project3_sensors/scripts/mobileie_stereo_node.py",
+                    "--ros-args", "-r", "__node:=mobileie_stereo",
+                    "-p", "use_sim_time:=true",
+                ],
+                condition=IfCondition(visual_enhancement),
+                output="screen",
+            ),
             Node(
                 package="project3_sensors",
                 executable="sensor_simulator",
@@ -180,6 +203,18 @@ def generate_launch_description():
                         output="screen",
                     )
                 ],
+            ),
+            # 轨迹记录器：保存真值/原始VIO/适配VIO/融合四层轨迹，供离线复算
+            ExecuteProcess(
+                cmd=[
+                    "python3",
+                    "/home/zhuchao/uuv_sim_ws/src/project3_sensors/scripts/trajectory_recorder.py",
+                    "--ros-args", "-r", "__node:=trajectory_recorder",
+                    "-p", "use_sim_time:=true",
+                    "-p", ["output_dir:=", record_dir],
+                ],
+                condition=IfCondition(record),
+                output="screen",
             ),
         ]
     )

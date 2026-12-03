@@ -1,0 +1,24 @@
+{
+  "label": "run1",
+  "thrust_per_horizontal_motor_N": 0.55,
+  "vertical_motor_thrusts_N": [
+    -2.25,
+    2.25
+  ],
+  "start_sim_s": 34.65,
+  "end_sim_s": 34.7,
+  "motion_sim_s": 0.05000000000000426,
+  "motion_wall_s": 0.08385093300012159,
+  "truth_start_xyz_m": [
+    -7.066846045050197,
+    -4.956832688517012,
+    -3.4290420169352913
+  ],
+  "truth_end_xyz_m": [
+    -7.066835731727164,
+    -4.95683099043717,
+    -3.4290462710157885
+  ],
+  "truth_samples": 286,
+  "estimate_samples": 2
+}

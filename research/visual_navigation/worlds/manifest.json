@@ -1,0 +1,48 @@
+{
+  "source": "/home/zhuchao/uuv_sim_ws/src/project3_gazebo/worlds/pipeline_pool.sdf",
+  "source_sha256": "7f1339a1a18f54f21fae800d77d1b6fff74fd0ce102b7ce805f1d890191a01e9",
+  "profiles": {
+    "normal": {
+      "illumination_scale": 1.0,
+      "fiducial_keep_every": 1,
+      "removed_visuals": 0,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "ad9b55285e292e9781317813194b82acab2c62c5183ec43f16206302a26039d6"
+    },
+    "low_light": {
+      "illumination_scale": 0.12,
+      "fiducial_keep_every": 1,
+      "removed_visuals": 0,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "da03428fc81adfa79526b24fa90d59e874deb99a2d5173dcf1362d952ac3548d"
+    },
+    "weak_texture": {
+      "illumination_scale": 1.0,
+      "fiducial_keep_every": 4,
+      "removed_visuals": 168,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "4fefc481ee745f6aec5369fb279d191eba28774c7d3562f040fb198ccc41288f"
+    },
+    "combined": {
+      "illumination_scale": 0.12,
+      "fiducial_keep_every": 4,
+      "removed_visuals": 168,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "5313beff0733473fad6e7717128a7fd40ce60a5e79ff00b667d0dc898e2bd359"
+    },
+    "low_light_severe": {
+      "illumination_scale": 0.015,
+      "fiducial_keep_every": 1,
+      "removed_visuals": 0,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "c97a2f28ce28a8a3f5c53b4e78205a8b9c7869a06ebf97e202625511e1f8ede4"
+    },
+    "combined_severe": {
+      "illumination_scale": 0.015,
+      "fiducial_keep_every": 4,
+      "removed_visuals": 168,
+      "physics_sha256": "448be4747494f1599f6efa696d97b8d27d36ba8420ea391ff0ff14ed2bef9c4f",
+      "world_sha256": "5c05f9600fb021682f6c678ad226779c58e5abf1d21a8ee71fbda8b20f14e915"
+    }
+  }
+}

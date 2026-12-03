@@ -60,9 +60,9 @@ ceres_options:
     timeLimit: 0.03
 
 detection_options:
-    threshold: 20.0
+    threshold: 12.0
     octaves: 2
-    maxNoKeypoints: 500
+    maxNoKeypoints: 800
 
 imageDelay: 0.0
 displayImages: false
@@ -88,9 +88,9 @@ publishing_options:
 
 isSonarUsed: false
 isDepthUsed: false
-histogramMethod: "NONE"
+histogramMethod: "CLAHE"
 resizeFactor: 1.0
-claheClipLimit: 2.0
+claheClipLimit: 4.0
 claheTilesGridSize: 8
 
 loop_closure_params:

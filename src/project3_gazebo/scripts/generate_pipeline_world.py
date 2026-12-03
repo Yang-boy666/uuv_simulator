@@ -454,9 +454,21 @@ def fiducial_boards(route: Sequence[Point3], prefix: str = "vio") -> List[str]:
     return lines
 
 
-def generate_world() -> str:
+def generate_world(low_visibility: bool = False) -> str:
     route = build_route()
     branch = build_t_branch()
+    ambient = "0.10 0.16 0.19 1" if low_visibility else "0.28 0.35 0.42 1"
+    background = "0.035 0.10 0.12 1" if low_visibility else "0.03 0.09 0.14 1"
+    light = "0.32 0.42 0.48 1" if low_visibility else "0.8 0.86 0.92 1"
+    fog = [
+        '      <fog>',
+        '        <type>linear</type>',
+        '        <color>0.055 0.17 0.20 1</color>',
+        '        <density>0.30</density>',
+        '        <start>0.35</start>',
+        '        <end>5.0</end>',
+        '      </fog>',
+    ] if low_visibility else []
     lines = [
         '<?xml version="1.0"?>',
         '<sdf version="1.8">',
@@ -481,14 +493,17 @@ def generate_world() -> str:
         '      </graded_buoyancy>',
         '    </plugin>',
         '    <scene>',
-        '      <ambient>0.28 0.35 0.42 1</ambient>',
-        '      <background>0.03 0.09 0.14 1</background>',
+        f'      <ambient>{ambient}</ambient>',
+        f'      <background>{background}</background>',
         '      <shadows>true</shadows>',
         '      <grid>false</grid>',
+    ]
+    lines.extend(fog)
+    lines.extend([
         '    </scene>',
         '    <light type="directional" name="surface_light">',
         '      <pose>0 0 10 0 0 0</pose>',
-        '      <diffuse>0.8 0.86 0.92 1</diffuse>',
+        f'      <diffuse>{light}</diffuse>',
         '      <specular>0.25 0.25 0.25 1</specular>',
         '      <direction>-0.35 0.2 -0.92</direction>',
         '      <cast_shadows>true</cast_shadows>',
@@ -496,7 +511,7 @@ def generate_world() -> str:
         '    <model name="pool">',
         '      <static>true</static>',
         '      <link name="walls">',
-    ]
+    ])
     add_box(lines, "pool_bottom", (0.0, 0.0, -8.1, 0.0, 0.0, 0.0), (24.4, 18.4, 0.2), (0.22, 0.32, 0.36, 1.0))
     add_box(lines, "pool_wall_west", (-12.1, 0.0, -4.0, 0.0, 0.0, 0.0), (0.2, 18.4, 8.0), (0.34, 0.48, 0.52, 0.72))
     add_box(lines, "pool_wall_east", (12.1, 0.0, -4.0, 0.0, 0.0, 0.0), (0.2, 18.4, 8.0), (0.34, 0.48, 0.52, 0.72))
@@ -548,9 +563,14 @@ def main() -> None:
         type=Path,
         default=Path(__file__).resolve().parents[1] / "worlds" / "pipeline_pool.sdf",
     )
+    parser.add_argument(
+        "--low-visibility",
+        action="store_true",
+        help="add short-range blue-green fog and reduce scene illumination",
+    )
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(generate_world(), encoding="utf-8")
+    args.output.write_text(generate_world(args.low_visibility), encoding="utf-8")
     print(f"Generated {args.output}")
 
 

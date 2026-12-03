@@ -18,3 +18,7 @@ src/pose_to_tf/
 src/simple_launch/
 src/slider_publisher/
 src/thruster_manager/
+
+# 数据包（rosbag，体积巨大，不推）
+*.db3
+*.bag
